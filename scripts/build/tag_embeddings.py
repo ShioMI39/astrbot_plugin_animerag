@@ -6,11 +6,12 @@ import json
 import sys
 import time
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 from core import config
 from core.search import embedder
 from core.search import tags as tag_mod
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 
 async def run(out_dir: Path, provider_id: str | None = None) -> None:
