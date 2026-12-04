@@ -62,7 +62,7 @@ def verify(stage: Path) -> None:
         raise SystemExit("校验失败：缺少 tags.json / tag_embeddings.npy")
     tags = json.loads(tags_path.read_text(encoding="utf-8"))
     tag_arr = np.load(tag_emb, mmap_mode="r")
-    if tag_arr.shape != (len(tags), arr.shape[1]):
+    if tag_arr.shape != (len(tags), dim):
         raise SystemExit(
             "校验失败：tag 向量 {}，期望 ({}, {})".format(
                 tag_arr.shape, len(tags), dim))
